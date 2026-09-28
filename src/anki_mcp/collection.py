@@ -1458,6 +1458,10 @@ class CollectionAdapter:
         unknown = set(options) - set(descriptors)
         if unknown:
             raise ValueError(f"unknown deck preset options: {', '.join(sorted(unknown))}")
+        # anki 26.9 normalizes an invalid date to today at the backend instead of
+        # rejecting it, so validate at this boundary before applying the options.
+        if "ignore_revlogs_before_date" in options:
+            self._ignore_revlogs_before_ms(str(options["ignore_revlogs_before_date"]))
         for field_name, value in options.items():
             descriptor = descriptors[field_name]
             if descriptor.is_repeated:

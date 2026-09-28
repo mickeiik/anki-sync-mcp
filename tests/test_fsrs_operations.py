@@ -980,20 +980,20 @@ async def test_fsrs_reschedule_rejects_malformed_ignore_date(
     path, _ = fsrs_collection
     async with AnkiCollectionService(path, max_page_size=100) as service:
         await service.update_deck_scheduler_settings(None, None, fsrs_enabled=True)
-        await service.update_deck_preset(
-            1, None, {"ignore_revlogs_before_date": "not-a-date"}
-        )
         with pytest.raises(ValueError, match="YYYY-MM-DD"):
-            await service.preview_fsrs_reschedule(1, 0.91, None)
+            await service.update_deck_preset(
+                1, None, {"ignore_revlogs_before_date": "not-a-date"}
+            )
+        assert (await service.preview_fsrs_reschedule(1, 0.91, None))["cards"] == 1
 
 
 @pytest.mark.anyio
-async def test_anki_26_5_native_fsrs_compatibility_smoke(
+async def test_anki_26_9_native_fsrs_compatibility_smoke(
     fsrs_collection: tuple[str, int],
 ) -> None:
     """Exercise each pinned native backend path separately from mocked contract tests."""
     path, _ = fsrs_collection
-    assert buildinfo.version == "26.05"
+    assert buildinfo.version == "26.09.3"
 
     async with AnkiCollectionService(path, max_page_size=100) as service:
         try:
