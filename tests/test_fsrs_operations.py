@@ -552,6 +552,7 @@ async def test_fsrs_reschedule_fingerprint_ignores_history_before_configured_dat
         await service.executor.run(change_ignored_review)
         after = await service.preview_fsrs_reschedule(1, 0.91, None)
 
+    assert before["cards"] == 1
     assert after["state_fingerprint"] == before["state_fingerprint"]
 
 

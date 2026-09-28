@@ -1842,7 +1842,7 @@ class CollectionAdapter:
                 raise ValueError(f"FSRS parameter {index} must be finite")
             if value < 0:
                 raise ValueError(
-                    f"invalid FSRS parameters: parameter {index} is below the Anki 26.5 bound"
+                    f"invalid FSRS parameters: parameter {index} is below the supported bound"
                 )
         return values
 
@@ -1962,7 +1962,7 @@ class CollectionAdapter:
         lengths = {len(daily_reviews), len(daily_new), len(daily_time), len(knowledge)}
         if lengths != {days_to_simulate}:
             raise RuntimeError(
-                "Anki 26.5 FSRS simulator returned incompatible daily array lengths"
+                "Anki FSRS simulator returned incompatible daily array lengths"
             )
         result["summary"] = {
             "total_reviews": sum(daily_reviews),

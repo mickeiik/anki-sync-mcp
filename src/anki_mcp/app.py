@@ -1018,7 +1018,7 @@ def create_app(settings: Settings) -> ASGIApp:
         include_daily: StrictBool = False,
         sync_before: SyncMedia = False,
     ) -> FsrsSimulationResult:
-        """Simulate a preset ID with Anki 26.5 native FSRS without changing the collection.
+        """Simulate a preset ID with Anki's native FSRS without changing the collection.
 
         review estimates reviews/new cards/time seconds and knowledge acquisition; workload
         maps retention to cost seconds, memorized cards, and review count; optimal_retention
