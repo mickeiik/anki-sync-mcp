@@ -4,6 +4,7 @@ import math
 import os
 import time
 from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -530,7 +531,13 @@ async def test_fsrs_reschedule_fingerprint_ignores_history_before_configured_dat
     async with AnkiCollectionService(path, max_page_size=100) as service:
         await service.update_deck_scheduler_settings(None, None, fsrs_enabled=True)
         await service.update_deck_preset(
-            1, None, {"ignore_revlogs_before_date": "2026-06-01"}
+            1,
+            None,
+            {
+                "ignore_revlogs_before_date": (datetime.now(UTC) - timedelta(days=95)).strftime(
+                    "%Y-%m-%d"
+                )
+            },
         )
         before = await service.preview_fsrs_reschedule(1, 0.91, None)
 
